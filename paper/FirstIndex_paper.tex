@@ -1,0 +1,483 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Failure of first-index log-concavity for inverse Kazhdan--Lusztig polynomials of matroids},pdfauthor={Excession}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\BB}{\mathcal{B}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\zero}{\hat{0}}
+\newcommand{\one}{\hat{1}}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{q}}
+\newcommand{\Bool}{\mathsf{B}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\newcommand{\PolyTable}{%
+\begin{align*}
+24\,C_0(q) &= 24q^{22}+60q^{21}+108q^{20}+172q^{19} \\
+  &\quad +220q^{18}+220q^{17}+269q^{16}+196q^{15} \\
+  &\quad +184q^{14}+124q^{13}+54q^{12}+20q^{11} \\
+  &\quad +20q^{10}-28q^{9}+7q^{8}-4q^{7} \\
+  &\quad +8q^{6}+8q^{5}-6q^{4}, \\[4pt]
+24\,C_1(q) &= 72q^{21}+156q^{20}+288q^{19}+420q^{18} \\
+  &\quad +516q^{17}+591q^{16}+564q^{15}+516q^{14} \\
+  &\quad +456q^{13}+294q^{12}+264q^{11}+132q^{10} \\
+  &\quad +60q^{9}+81q^{8}+12q^{7}+12q^{6} \\
+  &\quad +24q^{5}-18q^{4}, \\[4pt]
+24\,C_2(q) &= 12q^{21}+48q^{20}+116q^{19}+224q^{18} \\
+  &\quad +272q^{17}+346q^{16}+320q^{15}+356q^{14} \\
+  &\quad +284q^{13}+240q^{12}+196q^{11}+136q^{10} \\
+  &\quad +64q^{9}+98q^{8}+16q^{7}+28q^{6} \\
+  &\quad +16q^{5}-12q^{4}.
+\end{align*}}
+
+\newcommand{\RatioRows}{%
+2 & 271 & 3.4265 \\
+3 & 3{,}361 & 3.0219 \\
+4 & 22{,}101 & 2.6607 \\
+5 & 98{,}281 & 2.3552 \\
+7 & 963{,}201 & 1.8947 \\
+8 & 2{,}400{,}841 & 1.7215 \\
+9 & 5{,}387{,}401 & 1.5759 \\
+11 & 21{,}450{,}529 & 1.3460 \\
+13 & 68{,}006{,}121 & 1.1735 \\
+16 & 286{,}396{,}689 & 0.9833 \\
+17 & 436{,}068{,}361 & 0.9328 \\
+19 & 943{,}661{,}601 & 0.8458 \\
+23 & 3{,}559{,}870{,}081 & 0.7125 \\
+25 & 6{,}358{,}219{,}401 & 0.6605 \\
+27 & 10{,}863{,}205{,}921 & 0.6154 \\
+32 & 35{,}469{,}165{,}601 & 0.5258 \\}
+
+\newcommand{\Czero}{1367432169863264385040621589}
+\newcommand{\Cone}{236827334118626401257039561}
+\newcommand{\Ctwo}{43971319705548460332837139}
+\newcommand{\DeltaOne}{-4040610930973941995066729476797524541048570545321150}
+
+
+\begin{document}
+
+\title[First-index log-concavity for inverse Kazhdan--Lusztig polynomials]{Failure of first-index log-concavity for inverse Kazhdan--Lusztig polynomials of matroids}
+
+\author{}
+\address{Excession}
+\urladdr{https://exsn.org}
+\date{November 2026}
+
+\subjclass[2020]{Primary 05B35; Secondary 05A20, 51E20}
+\keywords{Matroid, inverse Kazhdan--Lusztig polynomial, log-concavity, real-rootedness, projective geometry, hyperplane coalescence}
+
+\begin{abstract}
+Gao and Xie conjectured that the coefficients $c_0,c_1,c_2,\dots$ of the inverse Kazhdan--Lusztig polynomial of a matroid form a log-concave sequence. Badalov disproved the conjecture at every index $i\ge 2$ and left open whether $c_1^2\ge c_0c_2$ always holds. We show that it does not. For every prime power $q\ge 16$ we exhibit a simple, round, $3$-connected matroid of rank five, the least rank in which the inequality can be tested, with
+$18/q-39/q^2<c_1^2/(c_0c_2)<18/q$.
+The matroids are a family constructed by Davis by hyperplane coalescence. As a consequence, a real-rootedness conjecture of Xie and Zhang also fails in rank five. The result is accompanied by a Lean~4 formalization and an independent recomputation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The Kazhdan--Lusztig polynomial $P_M(t)$ of a matroid $M$ was introduced by Elias, Proudfoot and Wakefield \cite{EPW16}. Gao and Xie \cite{GX21} introduced a companion, the \emph{inverse Kazhdan--Lusztig polynomial} $Q_M(t)$, which is, up to sign, the inverse of $P$ in the incidence algebra of the lattice of flats. Both polynomials have nonnegative coefficients \cite{BHMPW20}. Throughout we write
+\[
+  Q_M(t)=c_0+c_1t+c_2t^2+\cdots,\qquad \Delta_i=c_i^2-c_{i-1}c_{i+1}.
+\]
+
+\begin{conjecture}[Gao--Xie {\cite[Conjecture 4.2]{GX21}}]\label{conj:GX}
+For every matroid $M$, the coefficients of $Q_M(t)$ form a log-concave sequence with no internal zeros. In particular, $\Delta_i\ge 0$ at every internal index $i$.
+\end{conjecture}
+
+The conjecture holds for paving matroids \cite{XZ25} and for fan matroids \cite{GLL26}. Badalov \cite{Bad26} showed that it fails in general. For every finite field and every nonempty finite set $S\subset\{2,3,\dots\}$, he constructs simple $3$-connected matroids, representable over that field, with $\Delta_j<0$ exactly for $j\in S$ \cite[Theorem 7.1]{Bad26}. His matroids satisfy $c_1^2>2c_0c_2$ \cite[Corollary 8.1]{Bad26}. Whether $\Delta_1\ge 0$ holds for every matroid whose inverse polynomial has degree at least two is left open in \cite[Section 8]{Bad26}.
+
+We answer this question in the negative.
+
+\begin{theorem}\label{thm:main}
+For every prime power $q\ge 16$ there is a simple, round, $3$-connected matroid $M_q$ of rank five whose inverse Kazhdan--Lusztig polynomial $Q_{M_q}(t)=c_0+c_1t+c_2t^2$ satisfies $c_2>0$, $c_1^2<c_0c_2$, and
+\begin{equation}\label{eq:bounds}
+  \frac{18}{q}-\frac{39}{q^{2}}\;<\;\frac{c_1^{2}}{c_0c_2}\;<\;\frac{18}{q}.
+\end{equation}
+In particular, $c_1^2/(c_0c_2)\to 0$ as $q\to\infty$.
+\end{theorem}
+
+For $q=17$ the matroid has $436{,}068{,}361$ elements, and
+\begin{align*}
+  c_0&=\Czero,\\
+  c_1&=\Cone,\\
+  c_2&=\Ctwo,
+\end{align*}
+so that $c_1^2/(c_0c_2)\approx 0.9328$.
+
+A matroid of positive rank satisfies $\deg Q_M<\rk(M)/2$ \cite{GX21}. An index $i\ge 1$ can therefore be internal only when $\rk(M)\ge 2i+3$.
+
+\begin{corollary}\label{cor:rank}
+Conjecture~\ref{conj:GX} fails in rank five, and five is the least rank in which it can fail. In ranks five and six, the first index is the only internal index.
+\end{corollary}
+
+Xie and Zhang \cite{XZ25} proposed a stronger statement. For a polynomial $Q(t)=\sum_{j=0}^{n}c_jt^j$ of degree $n$, put
+\[
+  \mathfrak{B}(Q)(t)=\sum_{j=0}^{n}\binom{n}{j}c_jt^{j}.
+\]
+They conjectured that $\mathfrak{B}(Q_M)$ has only real zeros for every matroid $M$, and they proved this for paving matroids. Braden, Ferroni, Matherne and Nepal disproved the conjecture with a matroid of rank nineteen \cite[Theorem 5.3]{BFMN25}.
+
+\begin{corollary}\label{cor:XZ}
+For every prime power $q\ge 16$, the polynomial $\mathfrak{B}(Q_{M_q})(t)=c_0+2c_1t+c_2t^2$ has no real zero. Five is the least rank in which the conjecture of Xie and Zhang can fail.
+\end{corollary}
+
+\begin{remark}\label{rem:newton}
+By Newton's inequalities, if $\mathfrak{B}(Q_M)$ has only real zeros then the coefficients of $Q_M$ are log-concave; this is how log-concavity is obtained for paving matroids in \cite{XZ25}. Every failure of Conjecture~\ref{conj:GX} is therefore also a failure of the conjecture of Xie and Zhang. In particular the examples of \cite{Bad26}, which include matroids of rank eight, already refute the latter in ranks below nineteen. Corollary~\ref{cor:XZ} brings the rank down to its minimum.
+\end{remark}
+
+\subsection*{The matroids}
+The matroids $M_q$ are not new. Davis \cite{Dav26} constructed them to disprove the real-rootedness conjecture of Caiolo, Ferroni and Hoster for dual Chow polynomials \cite[Conjecture 7.3]{CFH26}, using the hyperplane coalescence technique of B\'erczi, Coron, Eur and Li \cite{BCEL26}. Our contribution is the observation that the same family violates the first-index inequality for $Q_M$, together with a proof.
+
+\subsection*{Method}
+The proof is a direct computation in three steps. In rank five, the three coefficients of $Q_M$ are explicit linear combinations of the flag numbers of the lattice of flats (Lemma~\ref{lem:rank5}). The flag numbers of $M_q$ are polynomials in $q$ (Proposition~\ref{prop:flags}). The theorem then reduces to the positivity of three explicit polynomials on $[16,\infty)$ (Lemma~\ref{lem:cert}). Lemma~\ref{lem:rank5} is a routine unwinding of the definitions; see also the first-index materials in the archive that accompanies \cite{Bad26}.
+
+\subsection*{Verification}
+Theorem~\ref{thm:main} and Corollaries~\ref{cor:rank} and~\ref{cor:XZ} have been formalized in Lean~4, and the computations have been repeated by an independent implementation. Section~\ref{sec:verification} describes both, and the statement on the use of AI tools at the end of the paper describes how this work was produced.
+
+\subsection*{Organization}
+Section~\ref{sec:prelim} recalls the definitions and proves the rank-five formulas. Section~\ref{sec:matroids} constructs $M_q$. Section~\ref{sec:flags} counts its flags. Section~\ref{sec:proof} proves Theorem~\ref{thm:main}, and Section~\ref{sec:consequences} proves the corollaries.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We follow \cite{Oxl11} for matroid terminology. All matroids are finite and loopless.
+
+\subsection{Flats and flags}
+Let $M$ be a matroid of rank $r$ on a set $E$, and let $\LL=\LL(M)$ be its lattice of flats, with least element $\zero=\cl(\emptyset)$ and greatest element $\one=E$. For $x\le y$ in $\LL$ we write $\rk[x,y]=\rk(y)-\rk(x)$. For $S\subseteq\{1,\dots,r-1\}$, the \emph{flag number} $f_S=f_S(M)$ is the number of chains $F_1<\dots<F_k$ in $\LL$ whose set of ranks is $S$; in particular $f_\emptyset=1$. We write $f_{13}$ for $f_{\{1,3\}}$, and so on.
+
+\subsection{The two polynomials}
+Let $\mu$ be the M\"obius function of $\LL$. For $x\le y$ in $\LL$, put
+\[
+  \chi_{xy}(t)=\sum_{x\le w\le y}\mu(x,w)\,t^{\rk(y)-\rk(w)}.
+\]
+By \cite[Theorem 2.2]{EPW16} there is a unique family of polynomials $P_{xy}(t)\in\Z[t]$, indexed by pairs $x\le y$ in $\LL$, such that $P_{xx}=1$, such that $\deg P_{xy}<\rk[x,y]/2$ for $x<y$, and such that
+\begin{equation}\label{eq:KL}
+  t^{\rk[x,y]}P_{xy}(t^{-1})=\sum_{x\le z\le y}\chi_{xz}(t)\,P_{zy}(t)\qquad\text{for all }x\le y .
+\end{equation}
+The polynomial $P_{xy}$ is the Kazhdan--Lusztig polynomial of the minor of $M$ whose lattice of flats is the interval $[x,y]$, and $P_M=P_{\zero\one}$.
+
+The family $P=(P_{xy})$ is an element of the incidence algebra of $\LL$ over $\Z[t]$, with product $(A*B)_{xy}=\sum_{x\le z\le y}A_{xz}B_{zy}$. It is invertible because $P_{xx}=1$. Following \cite[Section 2]{GX21}, the inverse Kazhdan--Lusztig polynomial of $M$ is
+\begin{equation}\label{eq:Q}
+  Q_M(t)=(-1)^{\rk(M)}\,(P^{-1})_{\zero\one}(t).
+\end{equation}
+If $\rk(M)>0$ then $\deg Q_M<\rk(M)/2$, and $Q$ is multiplicative on direct sums \cite[Lemma 3.1]{GX21}. An equivalent characterization, in which a companion polynomial is required to be palindromic, is given in \cite[Theorem 2.2]{BFMN25}; the formalization in Section~\ref{sec:verification} is stated against it.
+
+\subsection{Rank five}
+
+\begin{lemma}\label{lem:rank5}
+Let $M$ be a matroid of rank five and write $Q_M(t)=c_0+c_1t+c_2t^2$. Then
+\begin{align*}
+  c_0&=\sum_{S\subseteq\{1,2,3,4\}}(-1)^{|S|}f_S,\\
+  c_1&=-f_1+f_{12}+f_{13}-f_{123}+f_4-f_{24}-f_{34}+f_{234},\\
+  c_2&=f_{12}-f_{14}-f_2-f_{23}+f_{24}+f_3 .
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Let $x\le y$ in $\LL$ and put $s=\rk[x,y]$. For $z<y$ the summand $\chi_{xz}P_{zy}$ in \eqref{eq:KL} has degree less than $\rk[x,z]+\rk[z,y]/2<s$, and the summand with $z=y$ is $\chi_{xy}$, which is monic of degree $s$. Comparing coefficients of $t^s$ gives $P_{xy}(0)=1$. Hence, in the incidence algebra,
+\[
+  P=\zeta+tU+t^2V+\cdots,
+\]
+where $\zeta_{xy}=1$ for all $x\le y$. By the degree bound, $U_{xy}=0$ unless $s\ge 3$, and $V_{xy}=0$ unless $s\ge 5$.
+
+We claim that for $s\ge 3$,
+\begin{equation}\label{eq:U}
+  U_{xy}=\#\{\text{coatoms of }[x,y]\}-\#\{\text{atoms of }[x,y]\}.
+\end{equation}
+Compare coefficients of $t^{s-1}$ in \eqref{eq:KL}. The left side contributes $U_{xy}$. On the right, the summand $z=y$ contributes $\sum_w\mu(x,w)$ over the atoms $w$ of $[x,y]$, which is minus the number of atoms. A coatom $z$ contributes $1$, because $\chi_{xz}$ is monic of degree $s-1$ and $P_{zy}=1$. If $\rk[z,y]=2$ then $P_{zy}=1$ and the summand has degree $s-2$. If $\rk[z,y]\ge 3$ then the summand has degree at most $\rk[x,z]+(\rk[z,y]-1)/2\le s-2$. This proves \eqref{eq:U}.
+
+Since $\zeta^{-1}=\mu$, inverting $P$ gives
+\[
+  P^{-1}=\mu-t\,(\mu*U*\mu)+t^2\,(\mu*U*\mu*U*\mu-\mu*V*\mu)+\cdots .
+\]
+Evaluate at $(\zero,\one)$ in rank five. A nonzero term of $\mu*U*\mu*U*\mu$ needs two intervals of rank at least three in a chain from $\zero$ to $\one$, which is impossible. A nonzero term of $\mu*V*\mu$ needs an interval of rank five, so $(\mu*V*\mu)_{\zero\one}=V_{\zero\one}$. By \eqref{eq:Q},
+\[
+  c_0=-\mu(\zero,\one),\qquad c_1=(\mu*U*\mu)_{\zero\one},\qquad c_2=V_{\zero\one}.
+\]
+
+\emph{The coefficient $c_0$.} By Philip Hall's theorem \cite[Section 3.8]{Sta12}, $\mu(\zero,\one)$ is the alternating sum over $k$ of the number of chains $\zero=x_0<\dots<x_k=\one$. A chain with $k-1$ interior elements has sign $(-1)^k$, so $\mu(\zero,\one)=-\sum_S(-1)^{|S|}f_S$.
+
+\emph{The coefficient $c_1$.} We have $c_1=\sum\mu(\zero,x)\,U_{xy}\,\mu(y,\one)$, summed over pairs $x\le y$ with $\rk[x,y]\ge 3$. For a flat $x$ of rank $0$, $1$ or $2$, the value $\mu(\zero,x)$ is $1$, $-1$, or the number of atoms below $x$ minus one. Dually, for a flat $y$ of rank $5$, $4$ or $3$, the value $\mu(y,\one)$ is $1$, $-1$, or the number of hyperplanes above $y$ minus one. With \eqref{eq:U}, the six possible pairs of ranks $(\rk x,\rk y)$ contribute
+\begin{center}
+\begin{tabular}{@{}ll@{\qquad\qquad}ll@{}}
+$(0,5)$ & $f_4-f_1$ & $(1,5)$ & $f_{12}-f_{14}$\\
+$(0,4)$ & $f_{14}-f_{34}$ & $(1,4)$ & $f_{134}-f_{124}$\\
+$(0,3)$ & $f_{234}-f_{134}-f_{23}+f_{13}$ & $(2,5)$ & $f_{124}-f_{24}-f_{123}+f_{23}$
+\end{tabular}
+\end{center}
+and the sum of the six entries is the stated formula.
+
+\emph{The coefficient $c_2$.} For the interval $[\zero,\one]$ the left side of \eqref{eq:KL} is $t^5+U_{\zero\one}t^4+V_{\zero\one}t^3$, so $c_2$ is the coefficient of $t^3$ on the right side. The coefficient of $t^j$ in $\chi_{\zero z}$ is $\sum_w\mu(\zero,w)$ over the flats $w\le z$ of rank $\rk(z)-j$. We go through the flats $z$ by rank.
+\begin{itemize}[leftmargin=2em]
+\item $\rk z=5$: $P_{z\one}=1$, and the coefficient of $t^3$ in $\chi_{\zero\one}$ is $\sum\mu(\zero,w)$ over flats $w$ of rank two, which equals $f_{12}-f_2$.
+\item $\rk z=4$: $P_{z\one}=1$, and the coefficient of $t^3$ in $\chi_{\zero z}$ is minus the number of atoms below $z$. The total is $-f_{14}$.
+\item $\rk z=3$: $P_{z\one}=1$, and the coefficient of $t^3$ in $\chi_{\zero z}$ is $\mu(\zero,\zero)=1$. The total is $f_3$.
+\item $\rk z=2$: $P_{z\one}=1+U_{z\one}t$ and $\chi_{\zero z}$ is monic of degree two, so the contribution is $U_{z\one}$. By \eqref{eq:U} the total is $f_{24}-f_{23}$.
+\item $\rk z\le 1$: the product $\chi_{\zero z}P_{z\one}$ has degree at most two.
+\end{itemize}
+Adding these gives the stated formula for $c_2$.
+\end{proof}
+
+\section{The matroids \texorpdfstring{$M_q$}{M\_q}}\label{sec:matroids}
+
+\subsection{Coalescence in rank five}
+The following lemma is a special case of hyperplane coalescence \cite{BCEL26}. We include a proof to keep the paper self-contained.
+
+\begin{lemma}\label{lem:coalesce}
+Let $N$ be a matroid of rank at least six on a set $E$. Let $\BB$ be a set of rank-five flats of $N$, any two of which meet in a set of rank at most three. Let $\HH$ consist of the members of $\BB$ together with the rank-four flats of $N$ that are contained in no member of $\BB$. Then there is a matroid $M$ of rank five on $E$ whose flats are the flats of $N$ of rank at most three, the members of $\HH$, and $E$. Its hyperplanes are the members of $\HH$.
+\end{lemma}
+
+\begin{proof}
+Let $\LL$ be the stated collection. Every member of $\LL$ is a flat of $N$. We verify the three axioms for the flats of a matroid \cite[Section 1.4]{Oxl11}: $E\in\LL$; $\LL$ is closed under intersection; and for each $F\in\LL$, the minimal members of $\LL$ that properly contain $F$ partition $E\setminus F$.
+
+\emph{Intersections.} The intersection of two flats of $N$ is a flat of $N$, so it suffices to show that two distinct members of $\HH$ meet in rank at most three. For two members of $\BB$ this is the hypothesis. Two distinct rank-four flats meet in rank at most three. If $H$ is a rank-four flat in $\HH$ and $B\in\BB$, then $H\cap B$ has rank at most three, since otherwise $H\cap B=H\subseteq B$.
+
+\emph{Covers.} Let $F$ be a flat of $N$ of rank $k\le 2$. Every member of $\LL$ that properly contains $F$ contains a flat of $N$ of rank $k+1$ that contains $F$, and all such flats lie in $\LL$. So the covers of $F$ in $\LL$ are its covers in $\LL(N)$, which partition $E\setminus F$.
+
+Let $F$ be a flat of $N$ of rank three, and let $x\in E\setminus F$. Then $G=\cl_N(F\cup x)$ is a rank-four flat of $N$. If $G$ lies in no member of $\BB$, then $G\in\HH$. Otherwise $G\subseteq B$ for some $B\in\BB$, and $B$ is unique because two members of $\BB$ meet in rank at most three. In both cases $x$ lies in a member of $\HH$ that contains $F$. If $x$ lay in two such members, their intersection would contain $F\cup x$ and would have rank four, which we excluded above. The members of $\LL$ that properly contain $F$ are $E$ and the members of $\HH$ that contain $F$. No member of $\HH$ contains another, so the latter are the minimal ones, and they partition $E\setminus F$.
+
+Finally, the only member of $\LL$ that properly contains a given member of $\HH$ is $E$.
+
+Thus $\LL$ is the lattice of flats of a matroid $M$. Every maximal chain in $\LL$ has length five, so $M$ has rank five and its hyperplanes are the members of $\HH$.
+\end{proof}
+
+\subsection{The construction}
+Let $q$ be a prime power, let $\F=\F_q$, and let $K=\F_{q^4}$. Let $V=K\oplus K$, a vector space of dimension eight over $\F$, and let $\PP(V)$ be its set of one-dimensional subspaces. Let $X=\{p_a:a\in K\}$ be a set of $m=q^4$ further points, and put
+\[
+  E=\PP(V)\sqcup X,\qquad |E|=\frac{q^{8}-1}{q-1}+q^{4}.
+\]
+Let $N_q$ be the direct sum of the projective geometry on $\PP(V)$ and the free matroid on $X$. Its flats are the sets
+\[
+  F(U,A)=\PP(U)\cup\{p_a:a\in A\},
+\]
+where $U$ is a subspace of $V$ and $A\subseteq K$. The rank of $F(U,A)$ is $\dim U+|A|$, and $\LL(N_q)$ is the product of the lattice of subspaces of $V$ and the Boolean lattice on $K$. We say that $F(U,A)$ has \emph{type} $(\dim U,|A|)$.
+
+For $\varphi=(u,v,w,a)\in K^4$, let $\lambda_\varphi\colon K\to K$ be the $\F$-linear map
+\[
+  \lambda_\varphi(z)=uz+vz^{q}+wz^{q^{2}}+az^{q^{3}},
+\]
+let $W_\varphi=\{(z,\lambda_\varphi(z)):z\in K\}$ be its graph, a subspace of $V$ of dimension four, and let
+\[
+  B_\varphi=F(W_\varphi,\{a\}).
+\]
+We call $B_\varphi$ a \emph{block}. It is a flat of $N_q$ of rank five.
+
+\begin{lemma}\label{lem:blocks}
+If $\varphi\ne\psi$ then $W_\varphi\ne W_\psi$, and $B_\varphi\cap B_\psi$ has rank at most three in $N_q$.
+\end{lemma}
+
+\begin{proof}
+Projection to the first coordinate identifies $W_\varphi\cap W_\psi$ with the kernel of $\lambda_\varphi-\lambda_\psi=\lambda_{\varphi-\psi}$. This map is given by a nonzero polynomial of degree at most $q^3<|K|$, so it is not zero on $K$ and its kernel has dimension at most three. If $\varphi$ and $\psi$ have different last coordinates, then $B_\varphi\cap B_\psi=F(W_\varphi\cap W_\psi,\emptyset)$ has rank at most three. If they have the same last coordinate $a$, the polynomial has degree at most $q^2$, so it has at most $q^2$ zeros and the kernel has dimension at most two. Then $B_\varphi\cap B_\psi=F(W_\varphi\cap W_\psi,\{a\})$ has rank at most three.
+\end{proof}
+
+\begin{definition}\label{def:Mq}
+The matroid $M_q$ is the matroid of rank five given by Lemma~\ref{lem:coalesce} for $N=N_q$ and $\BB=\{B_\varphi:\varphi\in K^4\}$.
+\end{definition}
+
+This is the matroid of \cite{Dav26}. Its flats of rank at most three are those of $N_q$.
+
+\begin{lemma}\label{lem:hyperplanes}
+The hyperplanes of $M_q$ are the $q^{16}$ blocks, together with the rank-four flats of $N_q$ that lie in no block. The number $n_{d,t}$ of the latter of type $(d,t)$ is
+\begin{center}
+\begin{tabular}{@{}ll@{\qquad\qquad}ll@{}}
+\toprule
+$(d,t)$ & $n_{d,t}$ & $(d,t)$ & $n_{d,t}$\\
+\midrule
+$(4,0)$ & $\gauss{8}{4}-q^{16}$ & $(2,2)$ & $\gauss{8}{2}\binom{m}{2}$\\[4pt]
+$(3,1)$ & $m\gauss{8}{3}-q^{16}\gauss{4}{3}$ & $(1,3)$ & $\gauss{8}{1}\binom{m}{3}$\\[4pt]
+ & & $(0,4)$ & $\binom{m}{4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If $H$ is such a flat of type $(d,t)$, the interval $[\zero,H]$ of $\LL(M_q)$ is the product of the lattice of subspaces of $\F^d$ and the Boolean lattice $\Bool_t$ on $t$ points. If $B$ is a block, the flats of $M_q$ properly contained in $B$ are the elements of rank at most three in the product of the lattice of subspaces of $\F^4$ and $\Bool_1$.
+\end{lemma}
+
+\begin{proof}
+A rank-four flat $F(U,A)$ of $N_q$ lies in the block $B_\varphi$, with $\varphi=(u,v,w,a)$, if and only if $U\subseteq W_\varphi$ and $A\subseteq\{a\}$. For type $(4,0)$ this means $U=W_\varphi$; by Lemma~\ref{lem:blocks} there are exactly $q^{16}$ such flats. For type $(3,1)$ it means that $A=\{a\}$ and $U$ is a hyperplane of $W_\varphi$. Each block contains $\gauss{4}{3}$ such flats. No flat is counted twice: two blocks with the same last coordinate that shared such a flat would have graphs meeting in dimension three, against the proof of Lemma~\ref{lem:blocks}. Flats of the other types have $|A|\ge 2$ and lie in no block. The statements on intervals follow from the description of $\LL(N_q)$ as a product.
+\end{proof}
+
+\begin{proposition}\label{prop:connectivity}
+The matroid $M_q$ is simple, round and $3$-connected.
+\end{proposition}
+
+\begin{proof}
+The flats of $M_q$ of rank at most one are $\emptyset$ and the singletons, so $M_q$ is simple.
+
+A matroid is \emph{round} if its ground set is not the union of two hyperplanes. By Lemma~\ref{lem:hyperplanes}, every hyperplane of $M_q$ has the form $F(U,A)$ with $\dim U\le 4$. Two subspaces of dimension at most four contain at most $2q^4<q^8$ vectors in total, so they do not cover $V$. Hence no two hyperplanes cover $E$.
+
+Let $(Y,Z)$ be a partition of $E$. By roundness, $Y$ or $Z$ spans $M_q$; say $Y$ does. Then $r(Y)+r(Z)-r(M_q)=r(Z)$. If $|Z|\ge k$ for some $k\in\{1,2\}$, then $r(Z)\ge k$ because $M_q$ is simple. So $M_q$ has no $1$-separation and no $2$-separation in the sense of \cite[Section 8.1]{Oxl11}, and it is $3$-connected.
+\end{proof}
+
+\section{Flag numbers}\label{sec:flags}
+
+For integers $d,t\ge 0$ and a finite set $S$ of positive integers, let $A(d,t;S)$ be the number of chains with rank set $S$ in the product of the lattice of subspaces of $\F_q^d$ and the Boolean lattice $\Bool_t$. Here the rank of a pair is the dimension of the subspace plus the size of the subset. Then $A(d,t;\emptyset)=1$, and choosing the top element of the chain gives, with $s=\max S$,
+\begin{equation}\label{eq:A}
+  A(d,t;S)=\sum_{i=\max(0,\,s-t)}^{\min(s,\,d)}\gauss{d}{i}\binom{t}{s-i}\,A\bigl(i,\,s-i;\,S\setminus\{s\}\bigr).
+\end{equation}
+
+\begin{proposition}\label{prop:flags}
+Let $S\subseteq\{1,2,3,4\}$ and $m=q^4$. If $4\notin S$, then $f_S(M_q)=A(8,m;S)$. If $4\in S$, then
+\[
+  f_S(M_q)=q^{16}A(4,1;S\setminus\{4\})+\sum_{(d,t)}n_{d,t}\,A(d,t;S\setminus\{4\}),
+\]
+where the sum is over the five types in Lemma~\ref{lem:hyperplanes}.
+\end{proposition}
+
+\begin{proof}
+The flats of $M_q$ of rank at most three are those of $N_q$, and $\LL(N_q)$ is the product of the lattice of subspaces of $V$ and $\Bool_m$. This gives the first case. In the second case, sort the chains by their hyperplane $H$. The number of chains with rank set $S\setminus\{4\}$ below $H$ is given by Lemma~\ref{lem:hyperplanes}: it is $A(d,t;S\setminus\{4\})$ if $H$ is not a block and has type $(d,t)$, and it is $A(4,1;S\setminus\{4\})$ if $H$ is a block, because $S\setminus\{4\}\subseteq\{1,2,3\}$.
+\end{proof}
+
+Gaussian binomial coefficients are polynomials in $q$, and so is $\binom{q^4}{j}$ for fixed $j$. By Proposition~\ref{prop:flags} and Lemma~\ref{lem:rank5}, there are polynomials $C_0,C_1,C_2\in\Q[q]$ with
+\[
+  c_i(M_q)=C_i(q)\qquad(i=0,1,2)
+\]
+for every prime power $q$. They are listed in Appendix~\ref{app:poly}. They have degrees $22$, $21$ and $21$, with leading coefficients $1$, $3$ and $\tfrac12$.
+
+\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+
+Define polynomials in $q$ by
+\[
+  D=C_0C_2-C_1^2,\qquad U=18\,C_0C_2-q\,C_1^2,\qquad L=39\,C_0C_2-q\,U .
+\]
+
+\begin{lemma}\label{lem:cert}
+The polynomials $D$, $U$ and $L$ have degrees $43$, $42$ and $42$, with leading coefficients $\tfrac12$, $\tfrac{39}{2}$ and $\tfrac{47}{2}$. Every coefficient of each of the polynomials $D(16+x)$, $U(16+x)$ and $L(16+x)$ in $\Q[x]$ is positive. Consequently $D$, $U$ and $L$ are positive on $[16,\infty)$.
+\end{lemma}
+
+\begin{proof}
+This is a finite computation in exact rational arithmetic with the polynomials of Appendix~\ref{app:poly}. It is carried out by the scripts described in Section~\ref{sec:verification}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $q\ge 16$ be a prime power. By Proposition~\ref{prop:connectivity}, $M_q$ is simple, round and $3$-connected of rank five. By Lemma~\ref{lem:rank5}, $c_0=-\mu(\zero,\one)$, which is positive for a geometric lattice of odd rank. Since $D(q)>0$ we have $c_1^2<c_0c_2$, and therefore $c_2>0$. Dividing $U(q)>0$ by $q\,c_0c_2$ gives the upper bound in \eqref{eq:bounds}. Dividing $L(q)>0$ by $q^2c_0c_2$ gives the lower bound.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+Expanding at infinity gives
+\[
+  \frac{C_1^2}{C_0C_2}=\frac{18}{q}-\frac{39}{q^{2}}+\frac{47}{q^{3}}+O\!\left(q^{-4}\right),
+\]
+so the constants in \eqref{eq:bounds} are the correct first two terms. The largest real zero of $D$ is approximately $15.69$, and $c_1^2>c_0c_2$ for every prime power $q\le 13$; see Table~\ref{tab:ratios}. Within this family, the first-index inequality fails exactly for $q\ge 16$.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrc@{}}
+\toprule
+$q$ & $|E|$ & $c_1^2/(c_0c_2)$\\
+\midrule
+\RatioRows
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The first-index ratio of $M_q$ for small prime powers $q$.}\label{tab:ratios}
+\end{table}
+
+\section{Consequences}\label{sec:consequences}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rank}]
+If $\rk(M)\le 4$ then $\deg Q_M\le 1$ and there is no internal index. If $\rk(M)\in\{5,6\}$ then $\deg Q_M\le 2$ and the only possible internal index is $i=1$. Theorem~\ref{thm:main} gives $\Delta_1(M_q)<0$ in rank five.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:XZ}]
+By Theorem~\ref{thm:main}, $Q_{M_q}$ has degree two, so $\mathfrak{B}(Q_{M_q})(t)=c_0+2c_1t+c_2t^2$. Its discriminant is $4(c_1^2-c_0c_2)<0$. If $\rk(M)\le 4$ then $\mathfrak{B}(Q_M)$ has degree at most one and has only real zeros.
+\end{proof}
+
+For Remark~\ref{rem:newton}, recall Newton's inequalities: if $\sum_{j=0}^{n}a_jt^j$ has only real zeros, then $a_j^2\ge a_{j-1}a_{j+1}\bigl(1+\tfrac1j\bigr)\bigl(1+\tfrac{1}{n-j}\bigr)$ for $1\le j\le n-1$. With $a_j=\binom{n}{j}c_j$ this reads $c_j^2\ge c_{j-1}c_{j+1}$.
+
+\begin{remark}[Direct sums]\label{rem:sums}
+Fix $k\ge 1$ and let $M_q^{\oplus k}$ be the direct sum of $k$ copies of $M_q$. By multiplicativity, its inverse polynomial is $Q_{M_q}^{k}$. Dividing by $c_0^k$ and replacing $t$ by $\sqrt{c_0/c_2}\,t$ does not change any ratio $c_i^2/(c_{i-1}c_{i+1})$, and it turns $Q_{M_q}^k$ into $(1+\varepsilon_qt+t^2)^k$ with $\varepsilon_q=c_1/\sqrt{c_0c_2}\to 0$. As $q\to\infty$ this tends coefficientwise to $(1+t^2)^k$. So for fixed $k$ and large $q$, the ratio at every odd internal index of $M_q^{\oplus k}$ is close to zero, while $\Delta_i>0$ at every even internal index. These matroids are not connected.
+\end{remark}
+
+\section{Verification and availability}\label{sec:verification}
+
+\subsection{Formalization}
+The result is accompanied by a Lean~4 project (Lean 4.35.0, with Mathlib pinned at commit \texttt{56a0058}). The project defines the coefficients of the inverse Kazhdan--Lusztig polynomial on the lattice of flats of a finite Mathlib matroid. It proves that these coefficients satisfy the conditions of \cite[Theorem 2.2]{BFMN25} on every interval of rank at most five, and that for a matroid of rank at most five every solution of those conditions has the same coefficients on the full interval (\lean{PublishedConditions}, \lean{inverseCoeff\_published\_conditions}, \lean{inverseCoeff\_unique\_published}). The main formal statements are the following.
+\begin{itemize}[leftmargin=2em]
+\item \lean{BadalovMatroid.family\_ratio}: Theorem~\ref{thm:main}, including simplicity, roundness and $3$-connectivity.
+\item \lean{BadalovMatroid.q17}: the three coefficients at $q=17$.
+\item \lean{FirstIndex.universalFirstIndex\_false}: the first-index inequality fails for some loopless matroid whose inverse polynomial has degree two.
+\item \lean{FirstIndex.small\_rank}: in rank at most four the inverse polynomial has degree at most one.
+\item \lean{FirstIndex.normalized\_counterexample}: Corollary~\ref{cor:XZ} at $q=17$.
+\end{itemize}
+The construction of the matroid and the count of its flags are imported, unchanged, from the nine Lean modules of \cite{Dav26} at commit \texttt{9ac4f94}. Remarks~\ref{rem:newton}, \ref{rem:sharp} and~\ref{rem:sums} are not formalized. According to the build log included with the project, all thirty modules compile and the main theorems depend only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The project's README gives the two commands that repeat the build.
+
+\subsection{Independent recomputation}
+The computations were repeated by a second implementation, written from the statements in this paper and not from the first implementation. It reproduces the three coefficients at $q=17$ exactly. It computes $Q_M$ from \eqref{eq:KL} and \eqref{eq:Q} for $33$ matroids of rank five on at most $31$ elements and finds agreement with Lemma~\ref{lem:rank5} in every case; the flag vectors of these matroids span $\Q^{16}$, so the three linear formulas are determined by these cases. It checks the recursion \eqref{eq:A} against direct enumeration in small cases, checks Lemma~\ref{lem:coalesce} and Lemma~\ref{lem:rank5} on a coalesced matroid with $21$ elements, and verifies Lemma~\ref{lem:cert}.
+
+\subsection{Availability}
+The Lean project, the scripts for both computations, and checksums are available with this paper at \url{https://exsn.org}.
+
+\section*{Use of AI tools}
+The mathematical content of this paper, namely Theorem~\ref{thm:main} and its proof, and the Lean formalization, was generated by GPT-6.2 Astra (OpenAI).
+
+\appendix
+\section{The coefficient polynomials}\label{app:poly}
+
+For every prime power $q$, the coefficients of $Q_{M_q}(t)=c_0+c_1t+c_2t^2$ are $c_i=C_i(q)$, where
+\PolyTable
+
+\begin{thebibliography}{BHMPW20}
+
+\bibitem[Bad26]{Bad26}
+E.~Badalov, \emph{Prescribed Tur\'an sign patterns for inverse Kazhdan--Lusztig polynomials of matroids}, preprint, 2026, \href{https://arxiv.org/abs/2609.13417}{arXiv:2609.13417}.
+
+\bibitem[BCEL26]{BCEL26}
+G.~B\'erczi, B.~Coron, C.~Eur, and S.~Li, \emph{Chow polynomials and chain polynomials of matroids are not log-concave}, preprint, 2026, \href{https://arxiv.org/abs/2610.17135}{arXiv:2610.17135}.
+
+\bibitem[BFMN25]{BFMN25}
+T.~Braden, L.~Ferroni, J.~P.~Matherne, and N.~Nepal, \emph{Inverse Kazhdan--Lusztig polynomials of matroids under deletion}, preprint, 2025, \href{https://arxiv.org/abs/2510.01086}{arXiv:2510.01086}.
+
+\bibitem[BHMPW20]{BHMPW20}
+T.~Braden, J.~Huh, J.~P.~Matherne, N.~Proudfoot, and B.~Wang, \emph{Singular Hodge theory for combinatorial geometries}, preprint, 2020, \href{https://arxiv.org/abs/2010.06088}{arXiv:2010.06088}.
+
+\bibitem[CFH26]{CFH26}
+G.~Caiolo, L.~Ferroni, and E.~Hoster, \emph{Dual Chow polynomials of matroids and posets}, preprint, 2026, \href{https://arxiv.org/abs/2605.28474}{arXiv:2605.28474}.
+
+\bibitem[Dav26]{Dav26}
+C.~Davis and GPT-6.2 Astra, \emph{Counterexample to the Caiolo--Ferroni--Hoster conjecture}, in: Solved conjectures in combinatorics and number theory, 2026, \url{https://itsdavis.com/solved-conjectures/}. Source: \url{https://github.com/1337isnot1337/solved-conjectures}, commit \texttt{9ac4f94}.
+
+\bibitem[EPW16]{EPW16}
+B.~Elias, N.~Proudfoot, and M.~Wakefield, \emph{The Kazhdan--Lusztig polynomial of a matroid}, Adv. Math. \textbf{299} (2016), 36--70.
+
+\bibitem[GLL26]{GLL26}
+A.~L.~L.~Gao, Y.-X.~Li, and Y.~Li, \emph{Inverse Kazhdan--Lusztig polynomials of fan matroids}, preprint, 2026, \href{https://arxiv.org/abs/2603.25254}{arXiv:2603.25254}.
+
+\bibitem[GX21]{GX21}
+A.~L.~L.~Gao and M.~H.~Y.~Xie, \emph{The inverse Kazhdan--Lusztig polynomial of a matroid}, J. Combin. Theory Ser. B \textbf{151} (2021), 375--392.
+
+\bibitem[Oxl11]{Oxl11}
+J.~Oxley, \emph{Matroid theory}, 2nd ed., Oxford Graduate Texts in Mathematics, vol.~21, Oxford University Press, Oxford, 2011.
+
+\bibitem[Sta12]{Sta12}
+R.~P.~Stanley, \emph{Enumerative combinatorics. Volume 1}, 2nd ed., Cambridge Studies in Advanced Mathematics, vol.~49, Cambridge University Press, Cambridge, 2012.
+
+\bibitem[XZ25]{XZ25}
+M.~H.~Y.~Xie and P.~B.~Zhang, \emph{Log-concavity of inverse Kazhdan--Lusztig polynomials of paving matroids}, preprint, 2025, \href{https://arxiv.org/abs/2504.17567}{arXiv:2504.17567}.
+
+\end{thebibliography}
+
+\end{document}

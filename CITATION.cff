@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Failure of first-index log-concavity for inverse Kazhdan-Lusztig polynomials of matroids: code and formal proof"
+type: software
+authors:
+  - name: "Excession"
+    website: "https://exsn.org"
+repository-code: "https://github.com/shoebyron/first-index"
+url: "https://exsn.org"
+license: MIT
+keywords:
+  - matroid
+  - inverse Kazhdan-Lusztig polynomial
+  - log-concavity
+  - Lean 4
+preferred-citation:
+  type: article
+  title: "Failure of first-index log-concavity for inverse Kazhdan-Lusztig polynomials of matroids"
+  authors:
+    - name: "Excession"
+  year: 2026
+  month: 11
+  url: "https://github.com/shoebyron/first-index"

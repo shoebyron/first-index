@@ -1,0 +1,66 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+PASS BadalovKL
+PASS Conjectures.CaioloFerroniHosterArithmetic
+PASS Conjectures.CaioloFerroniHosterGraphs
+PASS Conjectures.CaioloFerroniHosterMatroid
+PASS FlagConvolution
+'BadalovIncidence.flag_split' depends on axioms: [propext, Quot.sound]
+PASS QuadraticConsequence
+'BadalovQuadratic.normalized_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Conjectures.CaioloFerroniHosterFlagPolynomialsBasic
+PASS Conjectures.CaioloFerroniHosterSubspaces
+PASS IntervalKL
+'BadalovIncidence.inverseKL_as_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BadalovIncidence.inverseKL_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Conjectures.CaioloFerroniHosterFlagPolynomials
+PASS Conjectures.CaioloFerroniHosterFlags
+PASS MobiusBridge
+'BadalovIncidence.mobius_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BadalovIncidence.mobius_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BadalovIncidence.mobius_zeta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BadalovIncidence.signedMu_eq_twist' depends on axioms: [propext, Quot.sound]
+PASS RankedIntervals
+'BadalovIncidence.intervalZ_above_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BadalovIncidence.inverseKL_onIntervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BadalovIncidence.inverseKL_unique_onIntervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Conjectures.CaioloFerroniHosterCertificate
+PASS FamilyInequality
+'BadalovFamily.negative_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BadalovFamily.scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BadalovFamily.quadratic_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MathlibMobius
+'BadalovIncidence.mobius_eq_mathlib' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MatroidInverseKL
+PASS Conjectures.CaioloFerroniHoster
+PASS MatroidIntervalUniqueness
+'BadalovMatroid.inverseCoeff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BadalovMatroid.inverseCoeff_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MatroidMobius
+'BadalovMatroid.signedMu_eq_mathlib_on_flats' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SharpEstimate
+'BadalovFamily.sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BadalovRound
+'DavisWitness.witness_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MatroidPublishedZ
+'BadalovMatroid.publishedZ_eq_intervalZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BadalovMatroid.inverseCoeff_published_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BadalovMatroid.inverseCoeff_unique_published' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ThreeConnectivity
+PASS WitnessFlags
+PASS WitnessCoefficients
+'BadalovWitness.q17_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS WitnessFamily
+'BadalovWitness.family_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BadalovCounterexample
+'BadalovMatroid.q17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BadalovMatroid.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BadalovMatroid.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MatroidRatio
+'BadalovMatroid.family_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FirstIndex
+'FirstIndex.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstIndex.universalFirstIndex_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstIndex.normalized_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstIndex.small_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstIndex.failure_for_every_published_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked all 30 project modules from source.

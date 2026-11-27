@@ -1,0 +1,7 @@
+q=17: Q has coefficients 1367432169863264385040621589, 236827334118626401257039561, 43971319705548460332837139; Delta_1=-4040610930973941995066729476797524541048570545321150
+24*c_0: coefficients at q^20, q^21, q^22 are (108, 60, 24)
+24*c_1: coefficients at q^20, q^21, q^22 are (156, 72, 0)
+24*c_2: coefficients at q^20, q^21, q^22 are (48, 12, 0)
+ac - b^2: positive for all integer q>=16; degree=43, leading=1/2
+18ac - q*b^2: positive for all integer q>=16; degree=42, leading=39/2
+39ac - q*(18ac - q*b^2): positive for all integer q>=16; degree=42, leading=47/2
