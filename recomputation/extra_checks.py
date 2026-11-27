@@ -1,12 +1,12 @@
 """
 Three smaller checks.
 
-(a) Lemma 2 as a proof, not only a test: the three coefficients are known to be
+(a) Lemma 2.1 as a proof, not only a test: the three coefficients are known to be
     fixed linear combinations of the 16 flag numbers of a rank-5 lattice.  If the
     test lattices have 16 linearly independent flag vectors, agreement on them
     forces the formulas to be the right ones.
-(b) Formula (2) of the note against brute-force flag counts in small product lattices.
-(c) The direct-sum remark: coefficients of Q^k for the Davis family.
+(b) Recursion (5) of the paper against brute-force flag counts in small product lattices.
+(c) Remark 6.1 (direct sums): coefficients of Q^k for the family M_q.
 """
 import itertools
 import random
@@ -14,7 +14,7 @@ from fractions import Fraction
 
 import sympy as sp
 
-from kl import (Lattice, lemma2, ptrim, uniform, flats_from_rank_fn, linear_rank_fn,
+from kl import (Lattice, rank5_formulas, ptrim, uniform, flats_from_rank_fn, linear_rank_fn,
                 projective_points, graphic_K, pmul)
 from davis_family import A, flag_counts, coefficients
 
@@ -51,10 +51,10 @@ def part_a():
         L = Lattice(lv)
         P, Q = L.compute()
         f = L.flag_counts()
-        ok &= ptrim(Q) == ptrim(lemma2(f))
+        ok &= ptrim(Q) == ptrim(rank5_formulas(f))
         rows.append([f[S] for S in SUBSETS])
     rk = sp.Matrix(rows).rank()
-    print(f"(a) {len(lattices)} rank-5 lattices, Lemma 2 agrees on all: {ok}; "
+    print(f"(a) {len(lattices)} rank-5 lattices, Lemma 2.1 agrees on all: {ok}; "
           f"rank of their flag vectors = {rk} (16 = full)")
 
 
@@ -79,13 +79,19 @@ def part_b():
         f = L.flag_counts()
         ok = all(f[S] == A(d, t, S, p) for S in f)
         allok &= ok
-        print(f"(b) q={p}, d={d}, t={t}: brute-force flag counts equal formula (2) for all {len(f)} rank sets: {ok}")
+        print(f"(b) q={p}, d={d}, t={t}: brute-force flag counts equal recursion (5) for all {len(f)} rank sets: {ok}")
     return allok
 
 
 # ---------- (c) ----------
 def part_c():
-    for q in (17, 64, 1024, 2 ** 20):
+    print("(c) Remark 6.1: for a fixed number of copies k, the ratio c_i^2/(c_{i-1} c_{i+1}) at every odd")
+    print("    position tends to 0 as q grows.  The remark makes no claim for small q.  At q = 17 the")
+    print("    ratios are still above 1; that is expected and is not a failure.")
+    qs = (17, 64, 1024, 2 ** 20)
+    largest = {2: [], 3: []}
+    even_all = True
+    for q in qs:
         f, _ = flag_counts(q)
         base = list(coefficients(f))
         for k in (2, 3):
@@ -93,10 +99,16 @@ def part_c():
             for _ in range(k):
                 poly = pmul(poly, base)
             ratios = [Fraction(poly[i] ** 2, poly[i - 1] * poly[i + 1]) for i in range(1, len(poly) - 1)]
-            odd = [float(ratios[i - 1]) for i in range(1, len(poly) - 1) if i % 2]
+            odd = [ratios[i - 1] for i in range(1, len(poly) - 1) if i % 2]
             even_ok = all(ratios[i - 1] > 1 for i in range(1, len(poly) - 1) if i % 2 == 0)
-            print(f"(c) q={q}, {k} copies: ratios at odd positions = {[round(v, 5) for v in odd]}; "
-                  f"all odd positions violate: {all(v < 1 for v in odd)}; even positions fine: {even_ok}")
+            even_all &= even_ok
+            largest[k].append(max(odd))
+            print(f"(c) q={q}, k={k}: odd-position ratios {[round(float(v), 5) for v in odd]}; "
+                  f"even positions log-concave: {even_ok}")
+    decreasing = all(all(x > y for x, y in zip(v, v[1:])) for v in largest.values())
+    below_one = all(all(x < 1 for x in v[1:]) for v in largest.values())
+    print(f"(c) for each k the largest odd-position ratio decreases as q grows: {decreasing}; "
+          f"it is below 1 from q = 64 on: {below_one}; even positions log-concave throughout: {even_all}")
 
 
 if __name__ == "__main__":

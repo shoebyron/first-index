@@ -1,10 +1,10 @@
 """
-Independent check of Lemma 2 of the note.
+Independent check of Lemma 2.1 of the paper.
 
 Computes the Kazhdan-Lusztig polynomial P and the inverse Kazhdan-Lusztig
 polynomial Q of a matroid straight from their defining recursions on the
-lattice of flats, then compares the coefficients of Q with the note's
-flag-count formulas for rank-5 matroids.
+lattice of flats, then compares the coefficients of Q with the flag-count
+formulas of Lemma 2.1 on 19 matroids of rank five.
 
 Definitions used (Elias-Proudfoot-Wakefield; Gao-Xie):
   P_xx = 1;  deg P_xy < rk[x,y]/2;
@@ -152,8 +152,8 @@ class Lattice:
         return f
 
 
-def lemma2(f):
-    """The note's rank-5 formulas."""
+def rank5_formulas(f):
+    """The rank-five formulas of Lemma 2.1."""
     g = lambda *S: f[tuple(S)]
     c0 = sum((-1) ** len(S) * v for S, v in f.items())
     c1 = -g(1) + g(1, 2) - g(1, 2, 3) + g(1, 3) + g(2, 3, 4) - g(2, 4) - g(3, 4) + g(4)
@@ -252,11 +252,11 @@ def check(name, levels, verbose=True):
     L = Lattice(levels)
     P, Q = L.compute()
     f = L.flag_counts()
-    formula = ptrim(lemma2(f))
+    formula = ptrim(rank5_formulas(f))
     ok = ptrim(Q) == formula
     if verbose:
         nfl = sum(len(l) for l in levels)
-        print(f"{name:42s} flats={nfl:5d}  P={P}  Q={Q}  Lemma2={formula}  {'OK' if ok else 'MISMATCH'}")
+        print(f"{name:42s} flats={nfl:5d}  P={P}  Q={Q}  Lemma 2.1={formula}  {'OK' if ok else 'MISMATCH'}")
     return ok, P, Q
 
 
@@ -269,7 +269,7 @@ if __name__ == "__main__":
     L = Lattice(flats_from_rank_fn(6, linear_rank_fn(graphic_K(4), 2), 3)); P, Q = L.compute(); print("M(K4): P", P, "Q", Q, "(known P = 1+t)")
     L = Lattice(uniform(4, 4)); P, Q = L.compute(); print("Boolean rank 4: P", P, "Q", Q, "(known P = Q = 1)")
 
-    print("\nRank-5 tests of Lemma 2:")
+    print("\nRank-5 tests of Lemma 2.1:")
     results.append(check("Boolean U(5,5)", uniform(5, 5))[0])
     for n in (6, 7, 8, 9):
         results.append(check(f"Uniform U(5,{n})", uniform(5, n))[0])
@@ -288,4 +288,4 @@ if __name__ == "__main__":
                 if rf((1 << npts) - 1) == 5:
                     break
             results.append(check(f"Random {npts} points in PG(4,{p}) #{t+1}", flats_from_rank_fn(npts, rf, 5))[0])
-    print("\nAll rank-5 tests agree with Lemma 2:", all(results), f"({sum(results)}/{len(results)})")
+    print("\nAll rank-5 tests agree with Lemma 2.1:", all(results), f"({sum(results)}/{len(results)})")

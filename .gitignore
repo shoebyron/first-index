@@ -21,6 +21,3 @@ generated.tex
 
 # OS files
 .DS_Store
-
-# Keep the recorded verification logs
-!lean/*.log

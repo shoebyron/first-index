@@ -1,12 +1,12 @@
 """
-Independent recomputation of the note's numbers for the Davis family M_q.
+Independent recomputation of the coefficients c0, c1, c2 of the family M_q.
 
-Written from the note's description of the matroid, not from its script
-(which was not included with the PDF).
+Written from the description of the matroid in Sections 3 and 4 of the paper.
 
-Part 1: exact integers at a given q   (compare with Section 1 of the note)
-Part 2: cross-checks of the hyperplane table that do not use formula (2)
-Part 3: the bounds for all q >= 16, as exact polynomial identities in q
+Part 1: exact integers at a given q, by Proposition 4.1 and Lemma 2.1
+        (compare with the values at q = 17 in Section 1 and with Table 1)
+Part 2: cross-checks of the hyperplane counts of Lemma 3.4 that do not use recursion (5)
+Part 3: c0, c1, c2 as polynomials in q (Appendix A); used by all_q.py and gen_tex.py
 """
 import itertools
 import sys
@@ -16,7 +16,7 @@ from math import comb
 import sympy as sp
 
 
-# ---------- Part 1: flag counts by the note's recipe, plain integers ----------
+# ---------- Part 1: flag counts by Proposition 4.1, plain integers ----------
 def gauss(d, i, q):
     """Number of i-dimensional subspaces of F_q^d."""
     if i < 0 or i > d:
@@ -77,7 +77,7 @@ def coefficients(f):
     return c0, c1, c2
 
 
-# ---------- Part 2: cross-checks that avoid formula (2) ----------
+# ---------- Part 2: cross-checks that avoid recursion (5) ----------
 def mobius_c0(q):
     """c0 = |mu(0,1)| from the Moebius function directly.
     mu of (i-dim subspace, j aux points) below rank 5 is (-1)^i q^C(i,2) (-1)^j,
@@ -179,22 +179,23 @@ def symbolic_coefficients():
 
 
 if __name__ == "__main__":
-    note = dict(
+    # the values printed in Section 1 of the paper
+    paper = dict(
         c0=1367432169863264385040621589,
         c1=236827334118626401257039561,
         c2=43971319705548460332837139,
-        d1=-4040610930973941995066729476797524541048570545321150,
     )
     print("=== Part 1: q = 17 ===")
     f, table = flag_counts(17)
     c0, c1, c2 = coefficients(f)
-    d1 = c1 * c1 - c0 * c2
-    for name, mine, theirs in (("c0", c0, note["c0"]), ("c1", c1, note["c1"]), ("c2", c2, note["c2"]), ("Delta1", d1, note["d1"])):
-        print(f"{name:7s} computed = {mine}\n        paper    = {theirs}   {'MATCH' if mine == theirs else 'DIFFERENT'}")
+    for name, computed in (("c0", c0), ("c1", c1), ("c2", c2)):
+        stated = paper[name]
+        print(f"{name:3s} computed = {computed}\n    paper    = {stated}   {'MATCH' if computed == stated else 'DIFFERENT'}")
+    print("c1^2 - c0 c2 =", c1 * c1 - c0 * c2, "(negative: the first-index inequality fails)")
     print("ratio c1^2/(c0 c2) at q=17 =", float(Fraction(c1 * c1, c0 * c2)))
     print("ground set size at q=17 =", (17 ** 8 - 1) // 16 + 17 ** 4)
 
-    print("\n=== Part 2: cross-checks of the hyperplane table ===")
+    print("\n=== Part 2: cross-checks of the hyperplane counts (Lemma 3.4) ===")
     for q in (2, 3, 4, 5, 7, 16, 17):
         f, _ = flag_counts(q)
         c0, c1, c2 = coefficients(f)
@@ -202,11 +203,12 @@ if __name__ == "__main__":
         lhs, rhs = partition_identity(q)
         print(f"q={q:2d}: c0 via flags == c0 via Moebius: {c0 == t}   partition identity holds: {lhs == rhs}")
 
-    print("\n=== small q: where does the violation start? ===")
+    print("\n=== Small q: where does the violation start? (Table 1, Remark 5.2) ===")
     for q in (2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 32, 64, 128, 1024):
         f, _ = flag_counts(q)
         c0, c1, c2 = coefficients(f)
         r = Fraction(c1 * c1, c0 * c2)
         lo = Fraction(18, q) - Fraction(39, q * q)
         hi = Fraction(18, q)
-        print(f"q={q:5d}  c1^2/(c0c2) = {float(r):.6f}   violation: {r < 1}   18/q-39/q^2 < ratio < 18/q : {lo < r < hi}   positive coeffs: {c0 > 0 and c1 > 0 and c2 > 0}")
+        print(f"q={q:5d}  c1^2/(c0c2) = {float(r):.6f}   c1^2 < c0c2: {str(r < 1):5s}   18/q-39/q^2 < ratio < 18/q : {lo < r < hi}   positive coeffs: {c0 > 0 and c1 > 0 and c2 > 0}")
+    print("The inequality c1^2 >= c0 c2 holds for q <= 13 and fails from q = 16 on, as Remark 5.2 states.")

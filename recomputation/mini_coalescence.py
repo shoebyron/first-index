@@ -5,16 +5,16 @@ Two structural checks.
     Davis family, small enough to compute Q from the definition:
       K = F_4, V = K + K (so PG(3,2), 15 points), free points p_a (a in F_4), r1, r2,
       truncate to rank 5, blocks  P(W_{u,a}) + {p_a, r1, r2},  W = graph of z -> u z + a z^2.
-    We verify the result is a matroid (flat axioms) and that Lemma 2 gives Q.
+    We verify the result is a matroid (flat axioms, as in Lemma 3.1) and that Lemma 2.1 gives Q.
 
-(2) For the real construction (K = F_{q^4}) at q = 2 and q = 3: two blocks with the
+(2) For the real construction (K = F_{q^4}) at q = 2 and q = 3 (Lemma 3.2): two blocks with the
     same a meet in a subspace of dimension <= 2.  Equivalent to: every nonzero map
     z -> u z + v z^q + w z^{q^2} on F_{q^4} has kernel of F_q-dimension <= 2.
 """
 import itertools
 import sys
 
-from kl import Lattice, lemma2, ptrim
+from kl import Lattice, rank5_formulas, ptrim
 
 
 # ---------- tiny finite fields ----------
@@ -147,7 +147,7 @@ def mini():
     L = Lattice(levels)
     P, Q = L.compute()
     f = L.flag_counts()
-    print("  P =", P, " Q (from definition) =", Q, " Lemma 2 =", ptrim(lemma2(f)), " ->", "OK" if ptrim(Q) == ptrim(lemma2(f)) else "MISMATCH")
+    print("  P =", P, " Q (from definition) =", Q, " Lemma 2.1 =", ptrim(rank5_formulas(f)), " ->", "OK" if ptrim(Q) == ptrim(rank5_formulas(f)) else "MISMATCH")
 
     # same matroid WITHOUT coalescence, for contrast
     levels0 = [[] for _ in range(6)]
@@ -159,7 +159,7 @@ def mini():
     levels0[5] = [full]
     L0 = Lattice(levels0)
     P0, Q0 = L0.compute()
-    print("  (plain truncation, no blocks: Q =", Q0, " Lemma 2 =", ptrim(lemma2(L0.flag_counts())), ")")
+    print("  (plain truncation, no blocks: Q =", Q0, " Lemma 2.1 =", ptrim(rank5_formulas(L0.flag_counts())), ")")
 
 
 # ---------- (2) kernel dimensions in the real construction ----------

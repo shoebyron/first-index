@@ -30,11 +30,11 @@ You need Python 3.10 or later and SymPy (`pip install sympy`). From `recomputati
 
 | Command | What it checks | Time |
 | --- | --- | --- |
-| `python3 kl.py` | Computes Q from its definition on 33 small rank-five matroids and compares the result with the paper's coefficient formulas (Lemma 2.1). | seconds |
-| `python3 davis_family.py` | Recomputes c₀, c₁, c₂ at q = 17 and checks the hyperplane counts two other ways. | seconds |
+| `python3 kl.py` | Computes Q from its definition on 19 small rank-five matroids and compares the result with the paper's coefficient formulas (Lemma 2.1). | seconds |
+| `python3 davis_family.py` | Recomputes c₀, c₁, c₂ at q = 17 and checks the hyperplane counts (Lemma 3.4) two other ways. | seconds |
 | `python3 all_q.py` | Proves the bounds for every q ≥ 16 with exact polynomial arithmetic (Lemma 5.1). | seconds |
-| `python3 extra_checks.py` | Shows the 33 test matroids determine the formulas, checks the flag-count recursion, and checks the direct-sum remark. | seconds |
-| `python3 mini_coalescence.py` | Builds a small matroid by the same coalescence recipe and checks it against the definition. | under 1 min |
+| `python3 extra_checks.py` | Repeats the comparison on 33 matroids and shows that these determine the formulas. Also checks the flag-count recursion (5) and the direct-sum remark (Remark 6.1). | seconds |
+| `python3 mini_coalescence.py` | Builds a small matroid by the same coalescence recipe (Lemma 3.1) and checks it against the definition. | under 1 min |
 | `python3 lean_crosscheck.py` | Checks the flag counts in the Lean files and checks the Lean definition of Q against a second definition. | seconds |
 | `python3 gen_tex.py` | Regenerates the polynomials and the table printed in the paper (writes `generated.tex`). | seconds |
 
